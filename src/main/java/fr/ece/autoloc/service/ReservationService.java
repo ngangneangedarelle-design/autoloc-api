@@ -27,8 +27,17 @@ public class ReservationService {
         return repo.save(r);
     }
 
+    public Reservation update(Long id, Reservation modifiee) {
+        Reservation r = repo.findById(id).orElseThrow();
+        r.setDateDebut(modifiee.getDateDebut());
+        r.setDateFin(modifiee.getDateFin());
+        r.setStatut(modifiee.getStatut());
+        r.setClient(modifiee.getClient());
+        r.setVehicule(modifiee.getVehicule());
+        return repo.save(r);
+    }
+
     public void delete(Long id) {
         repo.deleteById(id);
     }
 }
-

@@ -8,6 +8,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/reservations")
+@CrossOrigin("*")
 public class ReservationController {
 
     private final ReservationService service;
@@ -29,6 +30,11 @@ public class ReservationController {
     @PostMapping
     public Reservation create(@RequestBody Reservation reservation) {
         return service.save(reservation);
+    }
+
+    @PutMapping("/{id}")
+    public Reservation update(@PathVariable Long id, @RequestBody Reservation reservation) {
+        return service.update(id, reservation);
     }
 
     @DeleteMapping("/{id}")

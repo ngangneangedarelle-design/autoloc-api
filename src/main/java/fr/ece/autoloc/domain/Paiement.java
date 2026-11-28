@@ -1,5 +1,6 @@
 package fr.ece.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -29,4 +30,12 @@ public class Paiement {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private ModePaiement modePaiement;
+
+    // --- WORKSHOP 2 : ASSOCIATIONS ---
+
+    // Un paiement appartient à une réservation
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_reservation", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "paiements", "client", "vehicule", "contrats"})
+    private Reservation reservation;
 }

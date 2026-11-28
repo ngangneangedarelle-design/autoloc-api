@@ -1,10 +1,13 @@
 package fr.ece.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "agence")
@@ -29,4 +32,16 @@ public class Agence {
 
     @Column(nullable = false, length = 20)
     private String telephone;
+
+    // --- WORKSHOP 2 : ASSOCIATIONS ---
+
+    // Une agence a plusieurs véhicules
+    @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JsonIgnore
+    private List<Vehicule> vehicules = new ArrayList<>();
+
+    // Une agence a plusieurs employés
+    @OneToMany(mappedBy = "agence", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JsonIgnore
+    private List<Employe> employes = new ArrayList<>();
 }

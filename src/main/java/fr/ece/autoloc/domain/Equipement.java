@@ -1,10 +1,13 @@
 package fr.ece.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "equipement")
@@ -20,4 +23,11 @@ public class Equipement {
 
     @Column(nullable = false, unique = true, length = 100)
     private String libelle;
+
+    // --- WORKSHOP 2 : ASSOCIATIONS ---
+
+    // Un équipement peut être sur plusieurs véhicules
+    @ManyToMany(mappedBy = "equipements", fetch = FetchType.LAZY)
+    @JsonIgnore
+    private Set<Vehicule> vehicules = new HashSet<>();
 }

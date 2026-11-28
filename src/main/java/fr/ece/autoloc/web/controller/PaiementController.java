@@ -8,6 +8,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/paiements")
+@CrossOrigin("*")
 public class PaiementController {
 
     private final PaiementService service;
@@ -29,6 +30,11 @@ public class PaiementController {
     @PostMapping
     public Paiement create(@RequestBody Paiement paiement) {
         return service.save(paiement);
+    }
+
+    @PutMapping("/{id}")
+    public Paiement update(@PathVariable Long id, @RequestBody Paiement paiement) {
+        return service.update(id, paiement);
     }
 
     @DeleteMapping("/{id}")

@@ -8,6 +8,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/contrats")
+@CrossOrigin("*")
 public class ContratController {
 
     private final ContratService service;
@@ -29,6 +30,11 @@ public class ContratController {
     @PostMapping
     public Contrat create(@RequestBody Contrat contrat) {
         return service.save(contrat);
+    }
+
+    @PutMapping("/{id}")
+    public Contrat update(@PathVariable Long id, @RequestBody Contrat contrat) {
+        return service.update(id, contrat);
     }
 
     @DeleteMapping("/{id}")

@@ -5,11 +5,12 @@ import fr.ece.autoloc.service.VehiculeService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/vehicules")
 public class VehiculeController {
-
     private final VehiculeService service;
 
     public VehiculeController(VehiculeService service) {
@@ -27,13 +28,18 @@ public class VehiculeController {
     }
 
     @PostMapping
-    public Vehicule create(@RequestBody Vehicule vehicule) {
-        return service.save(vehicule);
+    public Vehicule create(@RequestBody Vehicule vehicule, @RequestParam Long agenceId) {
+        return service.save(vehicule, agenceId);
+    }
+
+    @PutMapping("/{id}")
+    public Map<String, Vehicule> update(@PathVariable Long id, @RequestBody Vehicule vehicule) {
+        return service.update(id, vehicule);
     }
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         service.delete(id);
     }
-}
 
+}

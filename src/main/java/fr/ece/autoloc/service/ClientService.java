@@ -4,6 +4,7 @@ import fr.ece.autoloc.domain.Client;
 import fr.ece.autoloc.repository.ClientRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -20,6 +21,22 @@ public class ClientService {
     }
 
     public Client save(Client c) {
+        if (c.getDateInscription() == null) {
+            c.setDateInscription(LocalDate.now());
+        }
+        return repo.save(c);
+    }
+
+    public Client update(Long id, Client clientModifie) {
+        Client c = repo.findById(id).orElseThrow();
+        c.setNom(clientModifie.getNom());
+        c.setPrenom(clientModifie.getPrenom());
+        c.setEmail(clientModifie.getEmail());
+        c.setTelephone(clientModifie.getTelephone());
+        c.setNumPermis(clientModifie.getNumPermis());
+        if (clientModifie.getDateInscription() != null) {
+            c.setDateInscription(clientModifie.getDateInscription());
+        }
         return repo.save(c);
     }
 

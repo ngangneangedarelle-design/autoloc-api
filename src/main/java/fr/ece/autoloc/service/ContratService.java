@@ -27,6 +27,15 @@ public class ContratService {
         return repo.save(c);
     }
 
+    public Contrat update(Long id, Contrat modifie) {
+        Contrat c = repo.findById(id).orElseThrow();
+        c.setDateSignature(modifie.getDateSignature());
+        c.setMontantTotal(modifie.getMontantTotal());
+        c.setValide(modifie.isValide());
+        c.setReservation(modifie.getReservation());
+        return repo.save(c);
+    }
+
     public void delete(Long id) {
         repo.deleteById(id);
     }

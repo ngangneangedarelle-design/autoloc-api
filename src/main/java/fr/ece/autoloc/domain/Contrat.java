@@ -1,5 +1,6 @@
 package fr.ece.autoloc.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -28,4 +29,12 @@ public class Contrat {
 
     @Column(nullable = false)
     private boolean valide;
+
+    // --- WORKSHOP 2 : ASSOCIATIONS ---
+
+    // Un contrat appartient à une réservation
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_reservation", nullable = false, unique = true)
+    @JsonIgnoreProperties({"contrat", "paiements", "hibernateLazyInitializer", "handler"})
+    private Reservation reservation;
 }

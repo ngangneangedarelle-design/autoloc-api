@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/clients")
 public class ClientController {
@@ -29,6 +30,11 @@ public class ClientController {
     @PostMapping
     public Client create(@RequestBody Client client) {
         return service.save(client);
+    }
+
+    @PutMapping("/{id}")
+    public Client update(@PathVariable Long id, @RequestBody Client client) {
+        return service.update(id, client);
     }
 
     @DeleteMapping("/{id}")

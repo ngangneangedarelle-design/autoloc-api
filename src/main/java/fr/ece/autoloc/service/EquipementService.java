@@ -31,4 +31,3 @@ public class EquipementService {
         repo.deleteById(id);
     }
 }
-
